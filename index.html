@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>حاسبة الضريبة — احترافية عصرية</title>
+
+  <!-- خط عربي أنيق -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">
+        <!-- أيقونة شعار مبسطة -->
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار">
+          <rect rx="10" width="48" height="48" fill="url(#g)"/>
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#2563eb"/>
+              <stop offset="1" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <path d="M14 17h6v14h-6z" fill="white" opacity="0.12"/>
+          <path d="M24 15h6v16h-6z" fill="white" opacity="0.28"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>حاسبة الضريبة</h1>
+        <p class="tagline">دقيقة • عملية • واجهة احترافية</p>
+      </div>
+    </div>
+
+    <div class="top-actions" role="navigation" aria-label="أدوات">
+      <button id="themeToggle" class="icon-btn" aria-pressed="false" title="تبديل الوضع">🌙</button>
+      <button id="currencyBtn" class="pill" title="تغيير العملة">ر.س</button>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <section class="panel left">
+      <div class="card inputs-card" aria-labelledby="calcHeading">
+        <div class="card-head">
+          <h2 id="calcHeading">أدخل قيمة واحدة</h2>
+          <p class="muted">الموقع يستخرج القيمتين المتبقيتين تلقائياً. يمكنك أيضاً اختيار نسبة سريعة.</p>
+        </div>
+
+        <div class="presets" role="group" aria-label="نسب سريعة">
+          <button class="preset" data-rate="5">5%</button>
+          <button class="preset" data-rate="10">10%</button>
+          <button class="preset active" data-rate="15">15%</button>
+          <button class="preset" data-rate="20">20%</button>
+          <button class="preset" data-rate="0">صفر</button>
+        </div>
+
+        <label class="field">
+          <span>نسبة الضريبة (%)</span>
+          <input id="taxRate" type="number" min="0" step="0.01" value="15" inputmode="decimal" aria-label="نسبة الضريبة">
+        </label>
+
+        <label class="field">
+          <span>المبلغ الأساسي (قبل الضريبة)</span>
+          <input id="baseAmount" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal" aria-label="المبلغ الأساسي">
+        </label>
+
+        <label class="field">
+          <span>قيمة الضريبة</span>
+          <input id="taxAmount" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal" aria-label="قيمة الضريبة">
+        </label>
+
+        <label class="field">
+          <span>المبلغ الشامل (بعد الضريبة)</span>
+          <input id="totalAmount" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal" aria-label="المبلغ الشامل">
+        </label>
+
+        <div class="controls">
+          <button id="clearBtn" class="btn ghost">مسح</button>
+          <button id="saveBtn" class="btn primary">حفظ</button>
+        </div>
+      </div>
+
+      <div class="card info-card">
+        <h3>تعليمات سريعة</h3>
+        <ul>
+          <li>أدخل قيمة واحدة فقط وسيتم احتساب الباقي فوراً.</li>
+          <li>استخدم أزرار النسب السريعة لتعيين النسبة بسرعة.</li>
+          <li>اضغط "حفظ" لتخزين العملية محلياً أو "تصدير" للحصول على CSV.</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="panel right" aria-labelledby="resultHeading">
+      <div class="card result-card" aria-live="polite">
+        <div class="card-head">
+          <h2 id="resultHeading">النتيجة</h2>
+          <div class="small muted">نسبة الضريبة: <strong id="rateLabel">15%</strong></div>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-item">
+            <div class="label">المبلغ الأساسي</div>
+            <div class="value" id="outBase">-</div>
+          </div>
+          <div class="result-item">
+            <div class="label">قيمة الضريبة</div>
+            <div class="value" id="outTax">-</div>
+          </div>
+          <div class="result-item total">
+            <div class="label">المبلغ الشامل</div>
+            <div class="value" id="outTotal">-</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="copyBtn" class="btn outline">نسخ الملخص</button>
+          <button id="exportBtn" class="btn">تصدير CSV</button>
+        </div>
+
+        <div class="visual" aria-hidden="true">
+          <div class="bar-bg">
+            <div class="bar-fill" id="taxBar" style="width:15%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card history-card" aria-labelledby="historyHeading">
+        <div class="card-head">
+          <h3 id="historyHeading">السجل (آخر العمليات)</h3>
+          <div class="history-controls">
+            <button id="exportHistory" class="pill small">تصدير</button>
+            <button id="clearHistory" class="pill small ghost">حذف</button>
+          </div>
+        </div>
+        <ul id="historyList" class="history-list" aria-live="polite"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot" role="contentinfo">
+    <div>صنع لمسة احترافية • يعمل على الجوال والحاسوب • © 2025</div>
+    <div class="dev-info">المطور: أيمن الصلوي • جوال: <a href="tel:0565347238">0565347238</a></div>
+  </footer>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
